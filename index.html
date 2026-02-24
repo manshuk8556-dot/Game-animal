@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Жануарды тап</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:sans-serif;
+  background:linear-gradient(#e6f7ff,#ffffff);
+}
+
+h2{
+  margin-top:20px;
+}
+
+#task{
+  font-size:22px;
+  margin:15px;
+}
+
+.animal{
+  font-size:60px;
+  margin:15px;
+  cursor:pointer;
+}
+
+#message{
+  font-size:20px;
+  height:30px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🐾 Жануарды тап!</h2>
+
+<p id="task"></p>
+
+<div id="game"></div>
+
+<p id="message"></p>
+
+<script>
+let animals = ["🐶","🐱","🐰","🐻","🦁"];
+let correctAnimal = "";
+
+let task = document.getElementById("task");
+let game = document.getElementById("game");
+let message = document.getElementById("message");
+
+function newRound(){
+  game.innerHTML = "";
+  message.innerText = "";
+
+  correctAnimal = animals[Math.floor(Math.random()*animals.length)];
+  task.innerText = "Осы жануарды тап: " + correctAnimal;
+
+  let shuffled = [...animals].sort(()=>0.5-Math.random());
+
+  shuffled.forEach(animal=>{
+    let span = document.createElement("span");
+    span.className = "animal";
+    span.innerText = animal;
+
+    span.onclick = function(){
+      if(animal === correctAnimal){
+        message.innerText = "Дұрыс! 🎉";
+        setTimeout(newRound,1000);
+      } else {
+        message.innerText = "Қате! ❌ Қайта көр.";
+      }
+    };
+
+    game.appendChild(span);
+  });
+}
+
+newRound();
+</script>
+
+</body>
+</html>
